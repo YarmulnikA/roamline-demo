@@ -1,0 +1,535 @@
+<!doctype html><html lang="en" data-roamline-mode="standalone"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Roamline · Number manager</title><style>*{box-sizing:border-box}body{margin:0;background:#f6f7f5;color:#172f34;font:14px/1.5 system-ui,sans-serif;display:grid;grid-template-columns:222px 1fr;min-height:100vh}button,input,select{font:inherit;color:inherit;border:1px solid #dbe2df;background:white;border-radius:10px;padding:10px 14px}button{cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:8px;font-weight:550}button:hover{filter:brightness(.95)}button:disabled{opacity:.5;cursor:default}svg{width:19px;height:19px;flex:none}aside{background:#112f32;color:#c0d1d0;display:flex;flex-direction:column;padding:32px 16px;gap:6px}aside button{background:none;border:none;justify-content:flex-start;gap:13px;padding:13px 16px}aside button:hover,aside .on{background:#274a4b;color:white}.brand{color:white;font-size:23px;letter-spacing:-1px;display:flex;align-items:center;gap:10px;margin:0 10px 35px;font-weight:650}.brand svg{color:#cafa82;width:32px;height:32px}.pill{display:inline-block;border-radius:50px;padding:4px 10px;background:#e4f4ed;color:#126750;font-weight:600;font-size:12px}aside .pill{background:#caf785;color:#153e32;margin-left:auto;padding:1px 8px}.spacer{flex:1}.demo{margin:18px 6px 0;padding:16px;border-radius:13px;background:#1c3d40;font-size:12px;color:#c6d7d6}.demo b{color:#caf785}main{padding:32px 3.6vw;min-width:0}.row,header,.item,.tools{display:flex;align-items:center;gap:12px}header,.tools{justify-content:space-between;flex-wrap:wrap}h1,h2,h3,p{margin:0}h1{letter-spacing:-1px;font-size:30px}h2{letter-spacing:-.55px;font-size:21px}small,.sub,time{font-size:13px;color:#657577;font-weight:400}.primary{background:#116655;color:white;border-color:transparent}.plain{border:0;background:transparent;padding:7px}.tools{margin:25px 0 16px}.panel,.card,dialog{border:1px solid #dde4df;border-radius:18px;background:white;box-shadow:0 3px 7px #152f3304;overflow:hidden}.panel{display:grid;grid-template-columns:38% 62%;min-height:570px;height:calc(100vh - 213px)}.list{border-right:1px solid #e4e9e5;overflow:auto}.filters{padding:17px;display:flex;gap:8px;position:sticky;top:0;background:white;z-index:1}.filters input{width:100%;min-width:0;background:#f6f8f7;border-color:transparent}.filters button{font-size:12px;padding:9px}.selected{background:#e5f5ee;color:#116655}.item{width:100%;padding:20px 16px;text-align:left;border:0;border-radius:0;border-top:1px solid #edf0ed;justify-content:flex-start}.item.on{background:#edf7f1;box-shadow:inset 3px 0 #208969}.item div{min-width:0;flex:1}.item p,.item small{overflow:hidden;white-space:nowrap;text-overflow:ellipsis;display:block}.item p{font-size:15px}.item time{font-size:11px;white-space:nowrap;margin-left:auto}.avatar{display:grid;place-items:center;width:42px;height:42px;border-radius:50%;background:#eee9ff;color:#6342b0;flex:none;font-weight:650}.avatar svg{width:21px;height:21px}.a1{background:#ffebd5;color:#ac510f}.a2{background:#dff0ff;color:#275a8d}.a3{background:#fbe2e7;color:#aa425b}.a4{background:#ddf4e9;color:#116655}.dot{width:7px;height:7px;border-radius:10px;background:#148263;display:inline-block;margin-right:6px}.detail{display:flex;flex-direction:column;min-width:0;overflow:auto}.detail header{padding:21px 24px;border-bottom:1px solid #edf0ed}.thread{padding:32px 7%;flex:1}.stamp{text-align:center;margin-bottom:24px}.bubble{padding:19px 22px;background:#f1f4f3;border-radius:4px 18px 18px;max-width:410px;line-height:1.7;font-size:15px}.bubble+.sub{margin-top:9px}.ticket{background:#174746;color:#fff;max-width:410px;margin-top:14px;border-radius:14px;padding:20px;position:relative;overflow:hidden}.ticket strong{font-size:29px;letter-spacing:1px}.ticket small{color:#cbe2d8}.ticket .row{justify-content:space-between}.ticket svg{color:#cefa85}.ticket footer{border-top:1px dashed #719591;margin-top:14px;padding-top:12px;font-size:12px}.note{padding:19px;text-align:center;color:#657577;border-top:1px solid #edf0ed;font-size:12px}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(310px,100%),1fr));gap:18px;margin-top:22px}.card,dialog{padding:25px}.card>*+*,dialog>*+*,form>*+*{margin-top:15px}.price{font-size:30px;font-weight:650}.empty{padding:45px;text-align:center;color:#657577}dialog{max-width:min(460px,94vw);width:100%;color:inherit;overflow:auto}dialog::backdrop{background:#09212888}label{display:block;font-weight:550}label select,label input{width:100%;margin-top:6px}.danger{color:#a12e39}#toast:not(:empty){position:fixed;bottom:22px;left:50%;transform:translateX(-50%);background:#173638;color:white;padding:12px 20px;border-radius:12px;z-index:5}.back{display:none}
+@media(max-width:1000px){body{grid-template-columns:175px 1fr}aside{padding:24px 8px}.brand{font-size:19px}main{padding:20px}.panel{grid-template-columns:43% 57%}.item{gap:8px;padding:16px 10px}.avatar{width:34px;height:34px}}
+@media(max-width:780px){body{display:block}aside{position:fixed;bottom:0;left:0;right:0;flex-direction:row;z-index:3;padding:6px 0;gap:0}.brand,.demo,.spacer,aside .pill{display:none}aside button{flex:1;flex-direction:column;font-size:11px;gap:4px;padding:8px 0}main{padding:17px 14px 90px}h1{font-size:24px}.panel{display:block;min-height:0;height:auto}.detail{display:none}.reading .detail{display:flex}.reading .list{display:none}.back{display:flex}.detail header{padding:12px}.tools{margin:17px 0 10px}.item{padding:17px}.list{border:none}.thread{padding:20px}.row{gap:7px}.tools button,.tools select,header button{font-size:12px;padding:9px}#toast:not(:empty){bottom:88px;width:max-content;max-width:90%}}
+.code-card{margin-top:14px;max-width:410px;border:1px solid #dbe2df;border-radius:14px;padding:18px;background:#fbfffc}
+.code-card .row{justify-content:space-between}
+.code-card code{display:block;font-size:34px;letter-spacing:6px;font-weight:700;margin:12px 0 16px;color:#0f4c40}
+.sim-badge{display:inline-block;background:#fff3cf;color:#8a5a00;border-radius:50px;padding:3px 10px;font-size:11px;font-weight:700;letter-spacing:.4px;text-transform:uppercase}
+.steps{margin:12px 0 0;padding-left:18px;color:#657577;font-size:13px}
+.steps li+li{margin-top:2px}
+.sim-note{margin:14px 0 0;padding:10px 14px;border-radius:10px;background:#eef6f1;color:#2c5c4c;font-size:13px}
+.sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+#message-heading{font-size:16px;letter-spacing:normal}
+.empty button{margin-top:12px}
+dialog .progress:empty,dialog [role=alert]:empty{display:none}
+:focus-visible{outline:3px solid #116655;outline-offset:2px}
+aside :focus-visible{outline-color:#cafa82}
+.item:focus-visible{outline-offset:-3px}
+</style></head><body><aside></aside><main></main><dialog></dialog><div role="status" id="toast"></div><script>const $=s=>document.querySelector(s), dialog=$('dialog');
+const paths={
+ Inbox:'M3 14h5l2 3h4l2-3h5 M3 14l3-10h12l3 10v6H3Z',
+ Numbers:'M8 2H16Q19 2 19 5V19Q19 22 16 22H8Q5 22 5 19V5Q5 2 8 2M11 18H13',
+ Plans:'M2 5h20v14H2z M2 10h20M6 15h4',
+ Settings:'M4 7H9M13 7H20M4 17H13M17 17H20M9 4V10H13V4ZM13 14V20H17V14Z',
+ plane:'M2 14l8-4V4q2-5 4 0v6l8 4v2l-8-2v5l3 2v1l-5-1-5 1v-1l3-2v-5l-8 2z',
+ box:'M3 7l9-4 9 4v10l-9 4-9-4z M3 7l9 4 9-4M12 11v10M8 5l9 4',
+ home:'M3 11l9-8 9 8v10h-7v-7h-4v7H3z',
+ bank:'M3 10l9-6 9 6M4 10h16M5 10v9M9.5 10v9M14.5 10v9M19 10v9M3 20h18',
+ msg:'M3 4h18v13H9l-6 4zM8 9h8M8 13h5',
+ star:'M12 2l3 7 7 1-5 5 1 7-6-4-6 4 1-7-5-5 7-1z',
+ trash:'M3 6h18M9 6V3h6v3M6 6l1 15h10l1-15M10 10v7M14 10v7',
+ logo:'M4 18L18 4H8L3 9M7 21L21 7V17L17 21'
+};
+function icon(k){return '<svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="'+(k==='logo'?3:1.7)+'" stroke-linecap="round" stroke-linejoin="round"><path d="'+paths[k]+'"/></svg>'}
+const html=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+const fmt=n=>'+1 ('+n.slice(2,5)+') '+n.slice(5,8)+'-'+n.slice(8);
+const local=location.protocol==='file:'||document.documentElement.dataset.roamlineMode==='standalone';
+const plans=[['standard','Standard','VoIP',24.99,2.99],['premium','Premium','Wireless',49.99,5.99]].map(([id,name,kind,annual,monthly])=>({id,name,kind,annual,monthly,market:'US'}));
+async function api(path,method='GET',body){
+ const headers={'X-Roamline-Request':'1'};
+ if(body!==undefined)headers['Content-Type']='application/json';
+ const response=await fetch('/api'+path,{method,headers,body:JSON.stringify(body)});
+ if(!response.ok){
+  const problem=await response.json().catch(()=>null);
+  const fallback=response.status===401?'Sign in to access your demo workspace.':response.status===429?'Too many requests. Try again shortly.':'Could not complete action. Check the local server.';
+  throw Object.assign(Error(problem?.detail||fallback),{status:response.status});
+ }
+ return response.status===202||response.status===204?null:response.json();
+}
+const demoBank='Meridian Bank', demoBankCode='482913';
+const newBankCode=()=>String(Math.floor(100000+Math.random()*900000));
+function bankMessage(code,at,id){return {sender:demoBank,symbol:'bank',body:demoBank+': your verification code is '+code+'. It expires in 10 minutes. Never share this code. Simulated demo message, not a real bank.',code,at,id,unread:true,simulated:true};}
+function codeCard(m){return '<div class="code-card"><div class="row"><span class="sim-badge">Simulated</span><small>Not a real bank code</small></div><code>'+html(m.code)+'</code>'+button('copy:'+m.code,'Copy code','primary')+'</div>';}
+function copyCode(text){
+ const fallback=()=>{
+  const opener=document.activeElement;
+  const area=document.createElement('textarea');area.value=text;area.setAttribute('readonly','');
+  area.style.position='fixed';area.style.top='-1000px';document.body.appendChild(area);area.select();
+  try{notify(document.execCommand('copy')?'Code copied':'Select the code to copy it');}
+  catch{notify('Select the code to copy it');}
+  finally{area.remove();opener?.focus?.();}
+ };
+ try{
+  if(navigator.clipboard&&window.isSecureContext)navigator.clipboard.writeText(text).then(()=>notify('Code copied'),fallback);
+  else fallback();
+ }catch{fallback();}
+}
+function seed(){
+ const messages=[
+ ['Coast Air','plane','Your flight CA 204 to Lisbon is confirmed. Check-in opens 24 hours before departure. Have a great trip!',8],
+ ['Maya Chen','MC','Just landed! I’ll meet you outside the arrivals hall by the coffee stand.',46],
+ ['Parcel Post','box','Your parcel was delivered to the front desk. Please collect it before 6 PM.',112],
+ ['Casa do Sol','home','Welcome to Lisbon! Your room will be ready from 3 PM. Our reception is open all night.',290],
+ ['Eli Brooks','EB','I sent the updated itinerary. Let me know what you think about the train to Porto.',1520],
+ ['Roamline','msg','Your demo line is active. You can switch numbers or add another simulated line from Numbers.',2900]
+ ].map(([sender,symbol,body,mins],id)=>({sender,symbol,body,id,at:Date.now()-mins*60000,unread:id===1||id===2,star:id===3,ticket:id===0}));
+ messages.push(bankMessage(demoBankCode,Date.now()-3*60000,messages.length));
+ return {lines:[{number:'+12145550142',plan:'standard',status:'Active',messages}],active:0,annual:true}
+}
+const key=local?'roamline-demo-v1':'roamline-view-v1';
+let state=local?seed():{lines:[],active:0,annual:true};
+let offers=[],page='Inbox',selected=0,filter='All',query='',reading=false,timer,busy=false;
+let preferredLine,consentVersion,accountHandle,billing;
+try{
+ const saved=JSON.parse(localStorage.getItem(key));
+ if(local&&saved)state=saved;
+ if(!local&&saved){preferredLine=saved.activeLineId;state.annual=saved.annual!==false;}
+}catch{}
+const line=()=>state.lines[state.active], offer=l=>offers.find(p=>p.id===l.plan);
+const availableLine=l=>l.status==='Active'||l.status==='Pending';
+const visibleInInbox=l=>l.hasAccess!==false&&availableLine(l);
+const coversPlan=id=>!state.billingRequired||state.entitledPlan===id;
+function applyWorkspace(workspace){
+ const previousId=line()?.id??preferredLine;
+ state.lines=workspace.lines;
+ state.billingRequired=workspace.billingRequired;
+ state.entitledPlan=workspace.entitledPlan;
+ const previous=state.lines.findIndex(l=>l.id===previousId&&visibleInInbox(l));
+ state.active=previous>=0?previous:state.lines.findIndex(visibleInInbox);
+ consentVersion=workspace.consentVersion;
+ accountHandle=workspace.handle;
+}
+async function updateWorkspace(path,method='POST',body){applyWorkspace(await api(path,method,body));}
+function notify(s){clearTimeout(timer);$('#toast').textContent=s;timer=setTimeout(()=>$('#toast').textContent='',3200)}
+function save(){
+ try{localStorage.setItem(key,JSON.stringify(local?state:{activeLineId:line()?.id,annual:state.annual}));}
+ catch{if(local)notify('Changes are temporary in this browser.');}
+}
+function setBusy(value){
+ busy=value;
+ $('main')?.setAttribute?.('aria-busy',String(value));
+ if(!local)document.querySelectorAll('button[data-act],dialog button').forEach(button=>{button.disabled=value;});
+}
+function resetView(){query='';filter='All';selected=null;reading=false}
+function focusHeading(){ $('main h1')?.focus?.(); }
+function focusAction(action){
+ const control=$('[data-act="'+action+'"]');
+ if(!control||control.disabled)return false;
+ control.focus?.();
+ return true;
+}
+function backToMessages(){
+ reading=false;
+ inbox();
+ if(!focusAction('read:'+selected))$('#q')?.focus?.();
+}
+function button(action,label,cls='',title='',attrs=''){return '<button type="button" data-act="'+action+'" class="'+cls+'" '+(busy&&!local?'disabled ':'')+(title?'aria-label="'+title+'" title="'+title+'"':'')+attrs+'>'+label+'</button>'}
+const amount=p=>'$'+(state.annual?p.annual:p.monthly)+' <small>/ '+(state.annual?'year':'month')+'</small>';
+const billingLabels={checkout_pending:'Checkout pending',active:'Active',trialing:'Trialing',incomplete:'Payment incomplete',
+ incomplete_expired:'Payment expired',past_due:'Past due',canceled:'Canceled',unpaid:'Unpaid',paused:'Paused',expired:'Checkout expired'};
+function billingCard(){
+ if(!billing?.enabled)return '';
+ if(billing.recoveryRequired)return '<section class="card" style="margin-top:20px"><h2>Stripe test billing</h2><p>Billing is paused after database recovery pending operator reconciliation.</p></section>';
+ const plan=offers.find(p=>p.id===billing.plan);
+ const summary=plan?' · '+html(plan.name)+' · '+(billing.interval==='year'?'Annual':'Monthly'):'';
+ const price=billing.amount!=null?' · '+new Intl.NumberFormat('en-US',{style:'currency',currency:'USD'}).format(billing.amount/100):'';
+ const term=billing.status==='active'&&billing.paidThrough
+  ? '<p>Paid through '+html(new Date(billing.paidThrough*1000).toLocaleString())+'</p>':'';
+ return '<section class="card" style="margin-top:20px"><h2>Stripe test billing</h2><p>'+
+  html(billingLabels[billing.status]??'No test subscription')+summary+price+'</p>'+term+'<p class="sub">A paid test subscription unlocks simulated lines on its plan.</p><div class="row">'+
+  (billing.status==='checkout_pending'?button('resume-checkout','Resume test checkout'):'')+
+  (billing.canCancelCheckout?button('cancel-checkout','Cancel checkout'):'')+
+  (billing.canManage?button('billing-portal','Manage test billing'):'')+button('billing-refresh','Refresh billing')+'</div></section>';
+}
+const note=p=>p.id==='standard'?'VoIP lines may stop receiving bank verification texts after transfer.':'Simulated mobile service. Bank text delivery depends on the sender and carrier.';
+function lineCard(l,i){
+ const pending=l.status==='Pending'||l.port?.status==='Pending';
+ const stopped=l.status==='Failed'||l.status==='Cancelled';
+ const transfer=l.port&&(l.port.status!=='Completed'||l.status!=='Active')
+  ? '<p class="sub">'+offer({plan:l.port.plan}).name+' transfer · '+l.port.status+'</p>':'';
+ const next=pending
+  ? '<p class="sub">Transfer pending. Complete the simulation to activate this line and open its inbox.</p>'
+  : l.status==='Failed'?'<p class="sub">Transfer failed. Retry attempts the same fictional number again.</p>'
+  : l.status==='Cancelled'?'<p class="sub">Transfer cancelled. Retry reopens the same fictional number.</p>':'';
+ const history=l.history?.length?'<ol class="steps" aria-label="Transfer history">'+l.history.map(h=>'<li>'+html(h.status)+' · '+html(new Date(h.at).toLocaleTimeString([],{hour:'2-digit',minute:'2-digit'}))+'</li>').join('')+'</ol>':'';
+ const controls=pending
+  ? (coversPlan(l.port?.plan)?button('complete:'+i,'Complete simulation','primary'):'')+button('cancel:'+i,'Cancel')+button('fail:'+i,'Simulate failure')
+  : stopped
+   ? (offers.some(p=>coversPlan(p.id))?button('retry:'+i,'Retry transfer','primary'):button('Plans','View plans'))
+   : l.status==='Active'?(l.hasAccess!==false?button('open:'+i,'Open inbox','primary'):'')+
+     (offers.some(p=>p.id!==l.plan&&coversPlan(p.id))?button('change:'+i,'Change plan'):''):'';
+ return '<article class="card"><span class="pill">'+l.status+'</span><h2>'+html(fmt(l.number))+'</h2><p>'+
+  offer(l).name+' · '+offer(l).kind+' · '+amount(offer(l))+'</p><p class="sub">'+note(offer(l))+'</p>'+transfer+next+history+
+  (l.hasAccess===false?'<p>Inbox locked. A paid '+offer(l).name+' test subscription is required.</p>':'')+
+  '<div class="row">'+controls+'</div></article>';
+}
+function render(){
+ const unread=state.lines.flatMap(l=>l.messages).filter(m=>m.unread).length;
+ $('aside').innerHTML='<div class="brand">'+icon('logo')+'Roamline</div>'+['Inbox','Numbers','Plans','Settings'].map(n=>button(n,icon(n)+n+(n==='Inbox'&&unread?'<span class="pill">'+unread+'</span>':''),page===n?'on':'','',page===n?'aria-current="page"':'')).join('')+'<div class="spacer"></div><div class="demo"><b>Demo workspace</b><br>Fictional lines and messages. No live transfers or charges.</div>';
+ const main=$('main');
+ main.innerHTML='<header><div><h1 tabindex="-1">'+page+'</h1><p class="sub">Roamline &nbsp; / &nbsp; Simulation only</p></div>'+
+  (!state.billingRequired||state.entitledPlan?button('add','＋ Add number','primary'):'')+'</header>';
+ if(page==='Inbox'){
+ main.innerHTML+='<p class="sim-note" role="note">Simulated inbox · fictional numbers and messages only. No live SMS, transfers or charges.</p>';
+ if(!line()){
+  main.innerHTML+=state.lines.some(l=>availableLine(l)&&l.hasAccess===false)
+   ? '<div class="empty"><p>A paid test subscription for your line is required to open its inbox.</p>'+button('Plans','View plans')+'</div>'
+   : '<p class="empty">Add a number to open an inbox.</p>';
+  return;
+ }
+ main.innerHTML+='<div class="tools"><select aria-label="Current line" id="line">'+state.lines.map((l,i)=>visibleInInbox(l)?'<option value="'+i+'" '+(i===state.active?'selected':'')+'>'+html(fmt(l.number))+' · '+offer(l).name+'</option>':'').join('')+'</select>'+ (line().status==='Active'?(local?button('bank',icon('bank')+'Simulate inbound bank code','primary'):button('sample',icon('msg')+'Test SMS')):button('Numbers','Review transfer'))+'</div><div class="panel"><section class="list"><div class="filters"><input type="search" aria-label="Search messages" placeholder="Search messages" id="q" value="'+html(query)+'"><select aria-label="Filter messages" id="filter">'+['All','Unread','Starred'].map(f=>'<option '+(filter===f?'selected':'')+'>'+f+'</option>').join('')+'</select></div><div id="items"></div></section><section class="detail"></section></div>';
+ inbox()
+ }else if(page==='Numbers'){
+ main.innerHTML+=(local?'':'<div class="tools">'+button('refresh-transfers','Refresh transfers')+'</div>')+'<div class="grid">'+state.lines.map(lineCard).join('')+'</div>';
+ }else if(page==='Plans'){
+ main.innerHTML+='<div class="tools"><p>'+ (state.billingRequired?'Choose a test subscription':'Preview billing for all demo lines')+'</p>'+button('cycle',state.annual?'Switch to monthly':'Switch to annual')+'</div><div class="grid">'+offers.map(p=>'<article class="card"><span class="pill">'+p.kind+'</span><h2>'+p.name+'</h2><div class="price">'+amount(p)+'</div><p>US number retention and inbound SMS</p><p class="sub">'+note(p)+'</p><div class="row">'+(coversPlan(p.id)?button('add:'+p.id,'Try '+p.name,'primary'):'')+
+  (billing?.canStart?button('checkout:'+p.id,'Test subscribe'):'')+'</div></article>').join('')+'</div>'+billingCard();
+ if(!state.billingRequired)main.innerHTML+='<div class="card" style="margin-top:20px"><b>Estimated total for active lines</b><div class="price">$'+state.lines.filter(l=>l.status==='Active').reduce((t,l)=>t+offer(l)[state.annual?'annual':'monthly'],0).toFixed(2)+' <small>per '+(state.annual?'year':'month')+' · No charges</small></div></div>';
+ }else{
+ const account=local?'Standalone browser simulator':'Signed in as '+html(accountHandle);
+ main.innerHTML+='<div class="card" style="margin-top:24px"><h2>Demo workspace</h2><p>'+account+'</p><p>Only fictional numbers and sample messages are available. '+(local?'Data stays in this browser profile.':'Inbox messages are kept for 30 days.')+'</p><p>Reset restores the sample inbox'+(local?'.':' and keeps your account.')+'</p>'+button('reset','Reset workspace','danger')+(local?'':' '+button('logout','Sign out'))+'</div>';
+ if(!local)main.innerHTML+='<div class="card" style="margin-top:24px"><h2>Privacy</h2><p>Review activity from the last 90 days or delete your account and workspace.</p><div class="row" style="flex-wrap:wrap">'+button('activity','View account activity')+button('delete-account','Delete account','danger')+'</div></div>';
+ }
+}
+function avatar(m){
+ const color=(typeof m.id==='number'?m.id:parseInt(m.id[0],16))%5;
+ return '<span class="avatar a'+color+'">'+(Object.hasOwn(paths,m.symbol)?icon(m.symbol):html(m.symbol))+'</span>';
+}
+function inbox(){
+ const messages=line().messages.filter(m=>(filter==='All'||(filter==='Unread'?m.unread:m.star))&&(m.sender+' '+m.body).toLowerCase().includes(query.toLowerCase()));
+ const m=messages.find(x=>x.id===selected)||messages[0];
+ $('.panel').classList.toggle('reading',!!m&&reading);
+ const empty=line().status==='Pending'?'Transfer pending. Complete the simulation in Numbers to activate this inbox.':
+  line().messages.length?'No matching messages. Try another search or clear your filters.':
+  local?'No messages yet. Simulate an inbound bank code to try this inbox.':'No messages yet. Use Test SMS to try this inbox.';
+ $('#items').innerHTML=messages.map(x=>button('read:'+x.id,avatar(x)+'<div><div class="row"><p>'+(x.unread?'<i class="dot" aria-hidden="true"></i><span class="sr-only">Unread </span>':'')+html(x.sender)+'</p><time>'+(x.star?'★ ':'')+new Date(x.at).toLocaleDateString(undefined,{month:'short',day:'numeric'})+'</time></div><small>'+html(x.body)+'</small></div>','item '+(x===m?'on':''),'',x===m?'aria-current="true"':'')).join('')||
+  '<div class="empty"><p role="status">'+empty+'</p>'+(line().messages.length?button('clear-filters','Clear filters'):'')+'</div>';
+ $('.detail').innerHTML=!m?'<p class="empty">Select a message to view it here.</p>':'<header><div class="row">'+button('back','←','plain back','Back to inbox')+avatar(m)+'<div><h2 id="message-heading" tabindex="-1">'+html(m.sender)+'</h2><small>'+(m.simulated?'Simulated bank SMS · demo only':'Incoming SMS')+'</small></div></div><div class="row">'+(m.unread?button('read:'+m.id,'Mark read','plain'):'')+button('star:'+m.id,m.star?'★':icon('star'),'plain',m.star?'Unstar':'Star')+button('delete:'+m.id,icon('trash'),'plain danger','Delete')+'</div></header><div class="thread"><div class="stamp sub">'+new Date(m.at).toLocaleDateString(undefined,{dateStyle:'long'})+'</div><div class="bubble">'+html(m.body)+'</div><div class="sub">'+new Date(m.at).toLocaleTimeString([],{hour:'2-digit',minute:'2-digit'})+'</div>'+(m.code?codeCard(m):'')+(m.ticket?'<div class="ticket"><div class="row"><b>Coast Air</b><small>CA 204 · Sample</small></div><div class="row"><div><strong>DFW</strong><br><small>Dallas</small></div>'+icon('plane')+'<div><strong>LIS</strong><br><small>Lisbon</small></div></div><footer>Flight confirmation &nbsp; · &nbsp; Demo itinerary</footer></div>':'')+'</div><div class="note">Receive only &nbsp; · &nbsp; '+html(fmt(line().number))+'</div>'
+}
+function modal(title,body,confirm,run,finish=()=>{save();render();}){
+ const opener=document.activeElement,origin=page;
+ dialog.innerHTML='<form><header><h2 id="dialog-title">'+title+'</h2><button type="button" data-act="close" aria-label="Close">×</button></header>'+body+'<p role="alert" class="danger"></p>'+
+  '<p role="status" class="progress"></p><button class="primary">'+confirm+'</button></form>';
+ dialog.setAttribute?.('aria-labelledby','dialog-title');
+ dialog.showModal();
+ const first=dialog.querySelector('input:not([type=hidden]):not([disabled]),select:not([disabled]),textarea:not([disabled])')||dialog.querySelector('[data-act="close"]');
+ first?.focus?.();
+ dialog.oncancel=event=>{if(busy)event.preventDefault();};
+ dialog.onclose=()=>{
+  if(dialog.open)return;
+  if(opener?.isConnected){opener.focus();return;}
+  if(page===origin&&opener?.dataset.act&&focusAction(opener.dataset.act))return;
+  focusHeading();
+ };
+ dialog.querySelector('form').onsubmit=async e=>{
+  e.preventDefault();if(busy)return;setBusy(true);
+  const alert=dialog.querySelector('[role=alert]'),progress=dialog.querySelector('.progress');
+  alert.textContent='';if(!local)progress.textContent='Working…';
+  try{await run();dialog.close();finish();}
+  catch(err){if(err.status===401)showSignedOut();else alert.textContent=err.message;}
+  finally{progress.textContent='';setBusy(false);}
+ }
+}
+const disclosure='<label><input id="consent" type="checkbox" required style="width:auto"> I understand delivery limitations.</label>';
+const proofFields='<div><button type="button" id="request-proof">Request demo code</button><p id="device-delivery"></p><label>Number code<input id="number-code" autocomplete="off" required></label></div>';
+function channelLink(channel,id,destination,label){
+ const reference=new URLSearchParams({channel,id,destination});
+ return '<a href="simulator.html#'+html(reference.toString())+'" target="_blank" rel="noopener">'+label+'</a>';
+}
+
+function setupNumberProof(getNumber){
+ let challenge;
+ const clear=()=>{challenge=null;$('#device-delivery').textContent='';$('#number-code').value='';};
+ $('#request-proof').onclick=async()=>{
+  if(busy)return;
+  const number=getNumber(),alert=dialog.querySelector('[role=alert]');
+  setBusy(true);
+  try{
+   clear();alert.textContent='';
+   const result=await api('/number-proofs','POST',{number});
+   if(getNumber()!==number)return;
+   challenge={number,id:result.proofId};
+   $('#device-delivery').innerHTML=channelLink('device',result.proofId,result.destination,'Open simulated device');
+   $('#number-code').focus();
+  }catch(err){if(err.status===401)showSignedOut();else alert.textContent=err.message;}
+  finally{setBusy(false);}
+ };
+ return {clear,async verify(){
+  if(!challenge||challenge.number!==getNumber())throw Error('Request a demo code for the selected number.');
+  await api('/number-proofs/'+challenge.id+'/verify','POST',{code:$('#number-code').value.trim()});
+  return challenge.id;
+ }};
+}
+
+function add(id,retryNumber){
+ const numbers=retryNumber?[retryNumber]:['415','212','512','206','312','214'].flatMap(area=>[11,32,56].map(n=>'+1'+area+'55501'+n)).filter(n=>!state.lines.some(l=>l.number===n&&(local||availableLine(l))));
+ const choices=offers.filter(p=>coversPlan(p.id));
+ if(!numbers.length)return notify('No more demo numbers available');
+ let proof;
+ modal(retryNumber?'Retry simulated transfer':'Simulate a transfer','<p>'+(retryNumber?'Request a new proof code for this fictional number.':'Choose a fictional US number.')+'</p><label>Number<select id="num">'+numbers.map(n=>'<option value="'+n+'">'+fmt(n)+'</option>').join('')+'</select></label><label>Plan<select id="tier">'+choices.map(p=>'<option value="'+p.id+'" '+(id===p.id?'selected':'')+'>'+p.name+' · '+p.kind+'</option>').join('')+'</select></label><p id="warning"></p>'+(local?'':proofFields)+disclosure,'Start simulation',async()=>{
+  const number=$('#num').value,plan=$('#tier').value,consent=consentVersionForForm();
+  if(local)state.lines.push({number,plan,messages:[],status:'Pending',history:[{status:'Requested',at:Date.now()},{status:'Pending',at:Date.now()}]});
+  else await updateWorkspace('/lines','POST',{number,plan,consentVersion:consent,proofId:await proof.verify()});
+  page='Numbers';
+ });
+ if(!local){proof=setupNumberProof(()=>$('#num').value);$('#num').onchange=()=>proof.clear();}
+ const refresh=()=>{$('#warning').textContent=note(offers.find(p=>p.id===$('#tier').value));$('#consent').checked=false};
+ $('#tier').onchange=refresh;refresh()
+}
+const consentVersionForForm=()=>$('#consent').checked?consentVersion:null;
+document.oninput=e=>{if(e.target.id==='q'){query=e.target.value;reading=false;inbox()}};
+document.onkeydown=e=>{if(e.key==='Escape'&&!dialog.open&&reading&&!busy)backToMessages();};
+document.onchange=e=>{
+ if(e.target.id==='line'){state.active=Number(e.target.value);resetView();save();render()}
+ if(e.target.id==='filter'){filter=e.target.value;reading=false;inbox()}
+};
+document.onclick=async e=>{
+ const btn=e.target.closest('[data-act]');if(!btn||busy)return;
+ const [act,arg]=btn.dataset.act.split(':'),i=Number(arg),l=state.lines[i];
+ const destination=line();
+ const m=destination?.messages.find(x=>String(x.id)===arg);
+ const stillViewing=()=>local?line()===destination:line()?.id===destination.id;
+ const messagePath=()=>'/lines/'+destination.id+'/messages/'+m.id;
+ if(act==='close')return dialog.close();
+ if(act==='load-workspace')return start();
+ if(act==='copy'){copyCode(arg);return;}
+ if(act==='add')return add(arg);
+ if(act==='retry'&&!local)return add(l.plan,l.number);
+ if(act==='back')return backToMessages();
+ if(act==='clear-filters'){
+  resetView();render();$('#q')?.focus?.();return;
+ }
+ if(act==='cancel-checkout')return modal('Cancel test checkout?','<p>The current Stripe checkout link will expire.</p>',
+  'Cancel checkout',async()=>{
+   billing=await api('/billing/checkout/cancel','POST');
+   await updateWorkspace('/workspace','GET');
+   notify(billing.status==='expired'?'Test checkout cancelled.':'Billing status updated.');
+  });
+ if(act==='reset')return modal('Reset demo?','<p>All changes in this workspace will be lost.</p>','Reset',async()=>{
+  if(local)state=seed();
+  else{await updateWorkspace('/workspace/reset');state.annual=true;}
+  resetView();page='Inbox';
+ });
+ if(act==='delete-account')return modal('Delete your demo account?',
+  '<p>This removes your account, numbers and inbox. To confirm, enter your current password.</p><label>Current password<input id="delete-password" type="password" autocomplete="current-password" required maxlength="128"></label>',
+  'Permanently delete account',async()=>{
+   await api('/accounts/me','DELETE',{password:$('#delete-password').value});
+   $('#delete-password').value='';
+   try{localStorage.removeItem(key);}catch{}
+  },()=>{showSignedOut();notify('Demo account deleted');});
+ if(act==='delete')return modal('Delete message?','<p>Remove this demo message from your inbox?</p>','Delete',async()=>{
+  if(local)destination.messages=destination.messages.filter(x=>x!==m);
+  else await updateWorkspace(messagePath(),'DELETE');
+  selected=null;reading=false;
+ });
+ if(act==='change'){
+ const next=offers.find(p=>p.id!==l.plan);
+ let proof;
+ modal('Switch to '+next.name+'?','<p>'+fmt(l.number)+' · '+amount(next)+'</p><p>'+note(next)+'</p><p>A live switch could require another port and interrupt SMS. This demo keeps your inbox.</p>'+(local?'':proofFields+disclosure),'Simulate switch',async()=>{
+  if(local){l.plan=next.id;notify('Demo plan changed');}
+  else{
+   const consent=consentVersionForForm();
+   await updateWorkspace('/lines/'+l.id+'/ports','POST',{plan:next.id,consentVersion:consent,proofId:await proof.verify()});
+   notify('Plan change pending');
+  }
+ });
+ if(!local)proof=setupNumberProof(()=>l.number);
+ return;
+ }
+ setBusy(true);
+ let rendered=false;
+ try{
+ if(act==='checkout'||act==='resume-checkout'){
+  const choice=act==='resume-checkout'
+   ? {plan:billing.plan,interval:billing.interval}
+   : {plan:arg,interval:state.annual?'year':'month'};
+  try{
+   const {url}=await api('/billing/checkout','POST',choice);
+   location.assign(url);return;
+  }catch(err){
+   if(err.status!==401){
+    billing=await api('/billing');
+    render();
+   }
+   throw err;
+  }
+ }
+ if(act==='billing-portal'){
+  const {url}=await api('/billing/portal','POST');
+  location.assign(url);return;
+ }
+ if(!local&&act==='Plans')billing=await api('/billing');
+ if(act==='billing-refresh'){
+  billing=await api('/billing/refresh','POST');
+  await updateWorkspace('/workspace','GET');
+ }
+ if(act==='activity'){
+  const entries=await api('/workspace/activity');
+  const history=entries.map(entry=>'<li>'+html(entry.action.replace(/([a-z])([A-Z])/g,'$1 $2'))+' · '+
+   html(new Date(entry.occurredAt).toLocaleString())+(entry.succeeded?'':' · Unsuccessful')+'</li>').join('');
+  modal('Account activity','<ul aria-label="Recent account activity" style="max-height:48vh;overflow:auto">'+history+'</ul>','Done',()=>{});
+  return;
+ }
+ if(!local&&['refresh-transfers','Inbox','Numbers','Plans'].includes(act))await updateWorkspace('/workspace','GET');
+ if(act==='logout'){
+  await api('/accounts/logout','POST');
+  showSignedOut();return;
+ }
+ if(['Inbox','Plans','Settings','Numbers'].includes(act)){page=act;resetView()}
+ if(act==='cycle')state.annual=!state.annual;
+ if(act==='open'){state.active=i;page='Inbox';resetView()}
+ if(['cancel','complete','fail'].includes(act)){
+  if(!local){
+   await api('/lines/'+l.id+'/ports/'+l.port.id+'/'+act,'POST');
+   notify('Simulator outcome queued');
+   for(let attempt=0;attempt<12;attempt++){
+    await new Promise(resolve=>setTimeout(resolve,350));
+    await updateWorkspace('/workspace','GET');
+    const port=state.lines.find(item=>item.id===l.id)?.port;
+    if(port?.id!==l.port.id||port.status!=='Pending'){
+     if(port?.id===l.port.id)notify('Demo transfer '+port.status.toLowerCase());
+     break;
+    }
+   }
+  }
+  else if(act==='complete'){l.status='Active';(l.history??=[]).push({status:'Completed',at:Date.now()});}
+  else if(act==='fail'){l.status='Failed';(l.history??=[]).push({status:'Failed',at:Date.now()});}
+  else{l.status='Cancelled';(l.history??=[]).push({status:'Cancelled',at:Date.now()});}
+  if(local&&act!=='complete'&&state.active===i){
+   const nextVisible=state.lines.findIndex(x=>visibleInInbox(x));
+   if(nextVisible>=0)state.active=nextVisible;
+  }
+  if(local)notify({complete:'Demo transfer complete',cancel:'Demo transfer cancelled',fail:'Demo transfer failed'}[act]);
+ }
+ if(act==='retry'&&local){
+  l.status='Pending';(l.history??=[]).push({status:'Retrying',at:Date.now()});
+  notify('Demo transfer restarted');
+ }
+ if(act==='read'){
+  if(m.unread){
+   if(local)m.unread=false;
+   else await updateWorkspace(messagePath(),'PATCH',{unread:false});
+  }
+  if(stillViewing()){selected=m.id;reading=true;if(filter==='Unread')filter='All';}
+ }
+ if(act==='star'){
+  if(local)m.star=!m.star;
+  else await updateWorkspace(messagePath(),'PATCH',{star:!m.star});
+ }
+ if(act==='bank'){
+  if(local){
+   const at=Date.now(),id=Math.max(at,(destination.messages[0]?.id??0)+1);
+   destination.messages.unshift(bankMessage(newBankCode(),at,id));
+   if(stillViewing())resetView();
+   notify('Simulated bank code received');
+  }
+ }
+ if(act==='sample'&&!local){
+  await updateWorkspace('/lines/'+destination.id+'/samples');
+  if(stillViewing())resetView();
+  notify('Sample SMS received');
+ }
+ save();render();rendered=true;
+ }catch(err){if(err.status===401)showSignedOut();else notify(err.message);}
+ finally{
+  setBusy(false);
+  if(rendered){
+   if(act==='read'&&reading)$('#message-heading')?.focus?.();
+   else if(!focusAction(btn.dataset.act))focusHeading();
+  }
+ }
+};
+
+function showSignedOut(){
+ if(dialog.open)dialog.close();
+ state={lines:[],active:0,annual:true};accountHandle=null;preferredLine=null;billing=null;
+ resetView();page='Inbox';showAccount();
+}
+
+function showAccount(mode='login',details={}){
+ $('aside').innerHTML='<div class="brand">'+icon('logo')+'Roamline</div>';
+ const field=(name,label,attributes='')=>'<label>'+label+'<input name="'+name+'" '+attributes+' required></label>';
+ const name=field('handle','Demo name','autocomplete="username" maxlength="32"');
+ const password=(isNew=false)=>field('password',isNew?'New password':'Password',
+  'type="password" autocomplete="'+(isNew?'new-password':'current-password')+'" minlength="15" maxlength="128"');
+ const views={
+  login:['Sign in',name+password(),'Sign in'],
+  register:['Create demo account','<p>Choose a demo name and a password you use only here. Verification uses a separate simulated mailbox.</p>'+name+password(true),'Send verification code'],
+  verify:['Verify your demo account',mode==='verify'?'<p>Simulated message to '+html(details.demoAddress)+'. '+channelLink('mailbox',details.registrationId,details.demoAddress,'Open simulated mailbox')+'</p>'+field('code','Verification code','autocomplete="off"'):'','Verify account'],
+  recover:['Recover account','<p>Use the recovery key you saved when the account was verified.</p>'+name+field('key','Recovery key','autocomplete="off"')+password(true),'Reset password'],
+  save:['Save your recovery key','<p>Store this key privately. It is shown once and can reset your password.</p><label>New recovery key<input id="recovery-key" readonly value="'+html(details.recoveryCode)+'"></label>',details.reset?'Back to sign in':'Continue to inbox']
+ };
+ const [title,fields,submit]=views[mode];
+ const nav=mode==='login'?'<button type="button" data-auth="register">Create demo account</button><button type="button" data-auth="recover">Recover account</button>':
+  mode==='save'?'':'<button type="button" data-auth="login">Back to sign in</button>';
+ $('main').innerHTML='<section class="card" style="max-width:460px;margin:24px auto"><h1 tabindex="-1">'+title+'</h1><form id="account-form">'+fields+
+  '<p role="alert" class="danger"></p><div class="row" style="flex-wrap:wrap"><button class="primary">'+submit+'</button>'+nav+'</div></form></section>';
+ const form=$('#account-form');
+ form.querySelectorAll('[data-auth]').forEach(btn=>{btn.onclick=()=>showAccount(btn.dataset.auth);});
+ form.onsubmit=async event=>{
+  event.preventDefault();
+  const value=key=>form.elements.namedItem(key)?.value;
+  const handle=value('handle'),passwordValue=value('password');
+  const controls=form.querySelectorAll('button');
+  const alert=form.querySelector('[role=alert]');
+  controls.forEach(control=>{control.disabled=true;});alert.textContent='';
+  try{
+   if(mode==='register')showAccount('verify',await api('/accounts/register','POST',{handle,password:passwordValue}));
+   if(mode==='verify')showAccount('save',await api('/accounts/verify','POST',{registrationId:details.registrationId,code:value('code').trim()}));
+   if(mode==='login'){
+    await api('/accounts/login','POST',{handle,password:passwordValue});
+    await enterWorkspace();
+   }
+   if(mode==='recover'){
+    const result=await api('/accounts/recover','POST',{handle,recoveryCode:value('key').trim(),newPassword:passwordValue});
+    showAccount('save',{...result,reset:true});
+   }
+   if(mode==='save'){
+    if(details.reset)showAccount();
+    else await enterWorkspace();
+   }
+  }catch(err){alert.textContent=err.message;}
+  finally{controls.forEach(control=>{control.disabled=false;});}
+ };
+}
+
+async function enterWorkspace(){
+ await updateWorkspace('/workspace','GET');
+ resetView();page='Inbox';
+ const current=new URL(location.href);
+ if(current.searchParams.get('billing')==='return'){
+  billing=await api('/billing');
+  page='Plans';
+  current.searchParams.delete('billing');
+  history.replaceState(null,'',current);
+  if(billing.enabled){
+   render();
+   setBusy(true);
+   try{
+    billing=await api('/billing/refresh','POST');
+    await updateWorkspace('/workspace','GET');
+   }
+   catch(err){if(err.status===401)throw err;notify(err.message);}
+   finally{setBusy(false);}
+  }
+ }
+ render();
+}
+async function start(){
+ if(local){offers=plans;render();return;}
+ const main=$('main');
+ main.innerHTML='<p class="empty" role="status">Loading your demo workspace…</p>';
+ main.setAttribute('aria-busy','true');
+ try{
+  offers=await api('/catalog');
+  await enterWorkspace();
+ }
+ catch(err){
+  if(err.status===401)showAccount();
+  else main.innerHTML='<section class="card"><h1>Workspace unavailable</h1><p role="alert">Check that the private demo server is running, then try again.</p>'+
+   button('load-workspace','Retry loading workspace','primary')+'</section>';
+ }
+ finally{main.setAttribute('aria-busy','false');}
+}
+start();
+</script></body></html>
